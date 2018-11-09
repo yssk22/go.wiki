@@ -24,7 +24,7 @@ Path parameters can be defined with `{paramName}` in the `path` argument. These 
 
 ## Query / Form / JSON request parameters
 
-Query, form, or json request parameters can be passed in the last argument with a typed struct. The struct can have any typed fields with the following basic rules. 
+Query, form, or json request parameters (specified by @api format=xxx, `query`(GET|DELETE) or `form`(POST|PUT) is by default) can be passed in the last argument with a typed struct. The struct can have any typed fields with the following basic rules. 
 
 - bool or *bool
 - string or *string
