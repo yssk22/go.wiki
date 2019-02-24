@@ -6,17 +6,19 @@ This command looks up `Service` directory (`-service directory_name` option), wh
 
 A service must be implemented under `{Service}/{service_name}/` with the following minimum stub. 
 
-````
+```` golang
 package service_name
 
 import (
 	"github.com/yssk22/go/gae/service"
-	"github.com/yssk22/sites/speedland.net/gae/common"
 )
 
 // NewService returns a *Service for /
 func NewService() *service.Service {
-	s := common.NewServiceWithURLAndNamespace("default", "", "")
+        // return *service.Service object
+	s := service.NewServiceWithURLAndNamespace("service_name", "url", "namespace")
 	return s
 }
 ````
+
+Then the generated code by `gendeployment` would use the `*service.Service` object initiated by `NewService()` function in the service directory.
